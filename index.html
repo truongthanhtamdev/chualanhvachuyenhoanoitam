@@ -445,7 +445,7 @@
     };
 
     try{
-      const res = await fetch('https://formspree.io/f/mnpaoqkn', {
+      const res = await fetch('https://formspree.io/f/xaewlyro', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(entry)
@@ -462,7 +462,7 @@
     }
 
     document.getElementById('slip').classList.add('hidden');
-    document.getElementById('stampScreen').classList.add('show');
+    window.location.href = 'cam-on.html';
   });
 </script>
 </body>
