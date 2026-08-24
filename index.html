@@ -354,24 +354,15 @@
       </div>
     </div>
 
-    <!-- Step 7: Method -->
+    <!-- Step 7: Method (fixed to home delivery) -->
     <div class="step" data-step="7">
       <div class="step-no">Bước 7/8 · Thông tin nhận sách</div>
-      <h2>Bạn muốn nhận sách theo hình thức nào?</h2>
-      <div class="choice-list">
-        <label class="choice">
-          <input type="radio" name="method" value="Giao tận nơi" onchange="onMethodPick()">
-          <span class="box">Giao tận nơi</span>
-        </label>
-        <label class="choice">
-          <input type="radio" name="method" value="Nhận tại trung tâm" onchange="onMethodPick()">
-          <span class="box">Nhận tại trung tâm</span>
-        </label>
-      </div>
-      <div class="errmsg" id="err-method"></div>
-      <div class="nav-row">
+      <h2>Xác nhận hình thức nhận sách</h2>
+      <p class="sub">Sách sẽ được <strong>giao tận nơi</strong> đến địa chỉ bạn đã cung cấp.</p>
+      <p class="sub" style="margin-top:-10px;">Sách được tặng miễn phí — mong bạn hỗ trợ phí vận chuyển khi nhận sách nhé 🙏</p>
+      <div class="nav-row" style="margin-top:auto;">
         <button class="btn-back" onclick="goBack()">← Quay lại</button>
-        <button class="btn-next" id="next-7" disabled onclick="goNext()">Tiếp theo</button>
+        <button class="btn-next" onclick="goNext()">Tiếp theo</button>
       </div>
     </div>
 
@@ -449,11 +440,6 @@
     showStep(nextStep);
   }
 
-  function onMethodPick(){
-    document.getElementById('next-7').disabled = false;
-    setErr('method','');
-  }
-
   ['name','phone'].forEach(id => {
     document.getElementById(id).addEventListener('keydown', e => {
       if(e.key === 'Enter'){ e.preventDefault(); document.querySelector('.step.active .btn-next').click(); }
@@ -465,7 +451,6 @@
     const name = document.getElementById('name').value.trim();
     const phone = document.getElementById('phone').value.trim();
     const address = document.getElementById('address').value.trim();
-    const method = document.querySelector('input[name="method"]:checked');
     const note = document.getElementById('note').value.trim();
     const cond1 = document.getElementById('cond1').checked;
     const cond2 = document.getElementById('cond2').checked;
@@ -479,7 +464,7 @@
       "Số điện thoại": phone,
       "Địa chỉ": address,
       "Tên sách": bookTitle,
-      "Hình thức nhận": method ? method.value : "",
+      "Hình thức nhận": "Giao tận nơi",
       "Ghi chú": note || "(không có)",
       "Đã thích trang": cond1 ? "Có" : "Không",
       "Đã chia sẻ Chương 1": cond2 ? "Có" : "Không",
